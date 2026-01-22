@@ -16,7 +16,33 @@
         ];
 */
 export function validateMove(move, board) {
-  // Implement this at the end if you have time, otherwise you can help your teammates!
+  //something separated by a coma - what's left are 2 values
+  const coordinates = move.split(",");
+  if (coordinates.length !== 2) {
+    return false;
+  }
+
+  const row = coordinates[0];
+  const column = coordinates[1];
+
+  //those values are numbers
+  if (isNaN(row) || isNaN(column)) {
+    return false;
+  }
+
+  //those values are inside the bounds of the board
+  const boardSizeRow = board.length;
+  const boardSizeColumn = board[0].length;
+  if (row < 1 || row > boardSizeRow || column < 1 || column > boardSizeColumn) {
+    return false;
+  }
+
+  //the values represent an occupied space
+  //in the array, the index starts at 0. In our game, at 1.
+  if (board[row - 1][column - 1] !== "_") {
+    return false;
+  }
+
   return true;
 }
 
@@ -32,5 +58,17 @@ export function validateMove(move, board) {
             - Return true
 */
 export function makeMove(board, move, player) {
-  return false;
+  if (!validateMove(move, board)) {
+    return false;
+  }
+
+  const coordinates = move.split(",");
+
+  //in the array, the index starts at 0. In our game, at 1.
+  const row = coordinates[0] - 1;
+  const column = coordinates[1] - 1;
+
+  board[row][column] = player;
+
+  return true;
 }
